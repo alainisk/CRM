@@ -5,7 +5,7 @@ import { formatCurrency, formatNumber } from '@/lib/format'
 import type { PipelineRow, ProductMixReportRow } from '@/lib/database.types'
 import { EmptyState, PageHeader } from '@/components/ui'
 
-export const metadata = { title: 'Product mix · FLO CRM' }
+export const metadata = { title: 'Product mix' }
 
 // Summed live from the line items on every request, like the pipeline report:
 // the number has to match what a manual sum would give.

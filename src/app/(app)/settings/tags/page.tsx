@@ -17,7 +17,7 @@ import { TagRows, type TagUsage } from './tag-rows'
  */
 export const dynamic = 'force-dynamic'
 
-export const metadata = { title: 'Tags · FLO CRM' }
+export const metadata = { title: 'Tags' }
 
 export default async function TagsPage() {
   const context = await requireSession()

@@ -11,7 +11,7 @@ import { EmptyState, ErrorNote, InvoiceStatusBadge, PageHeader } from '@/compone
 
 import { createInvoice } from './actions'
 
-export const metadata = { title: 'Invoices · FLO CRM' }
+export const metadata = { title: 'Invoices' }
 
 export const dynamic = 'force-dynamic'
 

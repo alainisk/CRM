@@ -1,3 +1,4 @@
+import { DistrictBrand, appName, suiteName } from '@/components/district-brand'
 import { Suspense } from 'react'
 
 import Link from 'next/link'
@@ -181,14 +182,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar
         defaultCollapsed={collapsed}
         brand={
-          <Link href="/" className="flex min-w-0 items-center gap-2.5" title={organization.name}>
-            <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white"
-              style={{ backgroundColor: organization.primary_color }}
-            >
-              {organization.name.slice(0, 1)}
-            </span>
-            <span className="sidebar-label hidden truncate text-sm font-semibold text-slate-900 lg:block">
+          <Link
+            href="/"
+            className="flex min-w-0 flex-col items-center max-lg:mx-auto lg:items-start"
+            title={organization.name}
+            aria-label={`${suiteName} ${appName} home, ${organization.name}`}
+          >
+            <DistrictBrand sidebar />
+            <strong className="sidebar-rail-only mt-1 self-center text-[10px] leading-none lg:hidden">{appName}</strong>
+            <span className="sidebar-label mt-2 hidden max-w-full truncate text-xs font-medium text-slate-600 lg:block">
+              <span className="mr-1.5 inline-block size-2 rounded-full" style={{ backgroundColor: organization.primary_color }} />
               {organization.name}
             </span>
           </Link>

@@ -42,7 +42,7 @@ import { deleteSavedFilter, saveFilter } from '../contacts/actions'
 import { readColumns } from '../column-actions'
 import { AddMarketplaceForm } from './add-marketplace'
 
-export const metadata = { title: 'Marketplaces · FLO CRM' }
+export const metadata = { title: 'Marketplaces' }
 
 /** Filter conditions travel in the URL as a JSON `f` param (see filterToSearchParams). */
 const UNASSIGNED_VIEW = `/marketplaces?f=${encodeURIComponent(

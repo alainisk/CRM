@@ -5,7 +5,7 @@ import { PageHeader, Section } from '@/components/ui'
 import { createLeadScoreRule, recalculateScores } from '../actions'
 import { LeadScoreRuleRows } from './rule-rows'
 
-export const metadata = { title: 'Lead scoring · FLO CRM' }
+export const metadata = { title: 'Lead scoring' }
 
 const CONDITIONS = [
   { value: 'equals', label: 'equals' },

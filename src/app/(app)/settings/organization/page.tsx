@@ -5,7 +5,7 @@ import { PageHeader, Section } from '@/components/ui'
 import { LogoField } from './logo-field'
 import { OrganizationForm } from './organization-form'
 
-export const metadata = { title: 'Organization · FLO CRM' }
+export const metadata = { title: 'Organization' }
 
 /**
  * The handful of settings that describe the business rather than the data in it.

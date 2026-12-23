@@ -19,7 +19,7 @@ import {
 import { MoneyTotals } from '@/components/money'
 import { EmptyState, ErrorNote, PageHeader } from '@/components/ui'
 
-export const metadata = { title: 'Diagnostics · FLO CRM' }
+export const metadata = { title: 'Diagnostics' }
 
 export const dynamic = 'force-dynamic'
 

@@ -23,7 +23,7 @@ import {
 } from '../actions'
 import { FieldOptionRows } from './option-rows'
 
-export const metadata = { title: 'Fields · FLO CRM' }
+export const metadata = { title: 'Fields' }
 
 const TYPE_LABELS: Record<string, string> = {
   text: 'Text',

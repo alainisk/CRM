@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/ui'
 import { createCompany } from '../actions'
 import { CompanyForm } from '../company-form'
 
-export const metadata = { title: 'New company · FLO CRM' }
+export const metadata = { title: 'New company' }
 
 export default async function NewCompanyPage() {
   const context = await requireSession()

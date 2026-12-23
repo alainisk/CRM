@@ -14,7 +14,7 @@ import { DateTime } from '@/components/date-time'
 import { createCampaign } from './actions'
 import { CampaignMessageEditor } from './message-editor'
 
-export const metadata = { title: 'Campaigns · FLO CRM' }
+export const metadata = { title: 'Campaigns' }
 
 export default async function CampaignsPage({
   searchParams,

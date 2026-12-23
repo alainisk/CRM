@@ -5,7 +5,7 @@ import { ErrorNote, PageHeader, Section } from '@/components/ui'
 
 import { saveSender, sendTest } from './actions'
 
-export const metadata = { title: 'Email · FLO CRM' }
+export const metadata = { title: 'Email' }
 
 export default async function EmailSettingsPage({
   searchParams,

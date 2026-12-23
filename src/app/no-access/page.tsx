@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { getAuthUser, getSessionContext } from '@/lib/tenancy'
 
-export const metadata = { title: 'No access · FLO CRM' }
+export const metadata = { title: 'No access' }
 
 /**
  * Signed in with Supabase Auth, but with no organization to be in.

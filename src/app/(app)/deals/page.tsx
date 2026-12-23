@@ -28,7 +28,7 @@ import { Kanban, type KanbanDeal } from './kanban'
  */
 export const dynamic = 'force-dynamic'
 
-export const metadata = { title: 'Deals · FLO CRM' }
+export const metadata = { title: 'Deals' }
 
 /** Matches nothing, for the difference between "no filter" and "filtered to nothing". */
 const NO_SUCH_ID = '00000000-0000-0000-0000-000000000000'

@@ -13,7 +13,7 @@ import {
   updatePermissionSet,
 } from '../actions'
 
-export const metadata = { title: 'Permissions · FLO CRM' }
+export const metadata = { title: 'Permissions' }
 
 export default async function PermissionSettingsPage() {
   const context = await requireSession()

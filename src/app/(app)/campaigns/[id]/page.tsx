@@ -28,7 +28,7 @@ import {
 } from '../actions'
 import { CampaignMessageEditor } from '../message-editor'
 
-export const metadata = { title: 'Campaign · FLO CRM' }
+export const metadata = { title: 'Campaign' }
 
 export default async function CampaignPage({
   params,

@@ -10,7 +10,7 @@ import { EmptyState, ErrorNote, PageHeader, Section } from '@/components/ui'
 
 import { createForm } from './actions'
 
-export const metadata = { title: 'Forms · FLO CRM' }
+export const metadata = { title: 'Forms' }
 
 export default async function FormsPage({
   searchParams,

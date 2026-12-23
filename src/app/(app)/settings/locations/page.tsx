@@ -12,7 +12,7 @@ import {
 } from '../actions'
 import { DeleteLocationButton } from './delete-location-button'
 
-export const metadata = { title: 'Locations · FLO CRM' }
+export const metadata = { title: 'Locations' }
 
 type LocationWithCount = StockLocationRow & { stock_levels: { count: number }[] }
 

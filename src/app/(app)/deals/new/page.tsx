@@ -13,7 +13,7 @@ import { PageHeader } from '@/components/ui'
 import { createDeal } from '../actions'
 import { DealForm } from '../deal-form'
 
-export const metadata = { title: 'New deal · FLO CRM' }
+export const metadata = { title: 'New deal' }
 
 /**
  * What the currency field is pre-filled with.

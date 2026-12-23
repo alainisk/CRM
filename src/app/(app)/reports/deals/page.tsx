@@ -37,7 +37,7 @@ import { CollapsibleGroup } from '@/components/collapsible'
 
 import { ColumnPicker } from './column-picker'
 
-export const metadata = { title: 'Deal ledger · FLO CRM' }
+export const metadata = { title: 'Deal ledger' }
 
 // Read live from the deals table on every request, like every other report
 // here: a total that disagrees with the record it came from is worse than no

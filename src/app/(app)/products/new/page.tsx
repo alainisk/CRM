@@ -13,7 +13,7 @@ import { PageHeader } from '@/components/ui'
 import { createProduct } from '../actions'
 import { ProductForm } from '../product-form'
 
-export const metadata = { title: 'New product · FLO CRM' }
+export const metadata = { title: 'New product' }
 
 export default async function NewProductPage() {
   const context = await requireSession()

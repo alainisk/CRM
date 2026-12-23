@@ -8,7 +8,7 @@ import { EmptyState, PageHeader } from '@/components/ui'
 
 import { toggleActivityComplete } from './actions'
 
-export const metadata = { title: 'Activities · FLO CRM' }
+export const metadata = { title: 'Activities' }
 
 const TABS = [
   { key: 'mine', label: 'My open tasks' },

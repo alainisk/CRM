@@ -72,7 +72,7 @@ import { deleteSavedFilter, saveFilter } from "./actions";
  */
 export const dynamic = 'force-dynamic'
 
-export const metadata = { title: "Contacts · FLO CRM" };
+export const metadata = { title: "Contacts" };
 
 const PAGE_SIZE = 200;
 

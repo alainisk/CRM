@@ -7,7 +7,7 @@ import { EmptyState, PageHeader } from '@/components/ui'
 
 import { mergeContactsAction } from '../../contacts/actions'
 
-export const metadata = { title: 'Duplicates · FLO CRM' }
+export const metadata = { title: 'Duplicates' }
 
 export const dynamic = 'force-dynamic'
 

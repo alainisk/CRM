@@ -1,10 +1,13 @@
+import { appName, suiteName } from '@/components/district-brand'
 import type { Metadata } from 'next'
 
 import './globals.css'
 
+const product = `${appName} · ${suiteName}`
+
 export const metadata: Metadata = {
-  title: 'FLO CRM',
-  description: 'Internal CRM for the FLO Ventures portfolio',
+  title: { default: product, template: `%s · ${product}` },
+  description: 'Customer relationship management in the DISTRICT suite',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

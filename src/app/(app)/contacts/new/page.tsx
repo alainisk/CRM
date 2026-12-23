@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/ui'
 import { createContact } from '../actions'
 import { ContactForm } from '../contact-form'
 
-export const metadata = { title: 'New contact · FLO CRM' }
+export const metadata = { title: 'New contact' }
 
 export default async function NewContactPage({
   searchParams,

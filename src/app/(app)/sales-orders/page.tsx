@@ -18,7 +18,7 @@ import { EmptyState, ErrorNote, PageHeader, SalesOrderStatusBadge } from '@/comp
 import { createSalesOrder } from './actions'
 import { CompanyFilter } from './company-filter'
 
-export const metadata = { title: 'Sales orders · FLO CRM' }
+export const metadata = { title: 'Sales orders' }
 
 export const dynamic = 'force-dynamic'
 

@@ -8,7 +8,7 @@ import { PageHeader, Section } from '@/components/ui'
 
 import { ImportWizard } from './import-wizard'
 
-export const metadata = { title: 'Import · FLO CRM' }
+export const metadata = { title: 'Import' }
 
 export default async function ImportPage() {
   const context = await requireBulk()

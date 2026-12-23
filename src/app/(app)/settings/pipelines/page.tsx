@@ -17,7 +17,7 @@ import {
   updateStage,
 } from '../actions'
 
-export const metadata = { title: 'Pipelines · FLO CRM' }
+export const metadata = { title: 'Pipelines' }
 
 /**
  * One nudge up or down the list.

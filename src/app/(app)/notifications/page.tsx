@@ -8,7 +8,7 @@ import { AlertIcon, BellIcon } from '@/components/icons'
 
 import { markAllNotificationsRead, markNotificationRead } from './actions'
 
-export const metadata = { title: 'Notifications · FLO CRM' }
+export const metadata = { title: 'Notifications' }
 
 export default async function NotificationsPage() {
   const context = await requireSession()

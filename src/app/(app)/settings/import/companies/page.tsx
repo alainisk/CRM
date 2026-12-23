@@ -3,7 +3,7 @@ import { PageHeader } from '@/components/ui'
 
 import { ImportBuyers } from './import-buyers'
 
-export const metadata = { title: 'Import a buyer list · FLO CRM' }
+export const metadata = { title: 'Import a buyer list' }
 
 export default async function ImportBuyersPage() {
   // The same capability that governs the plain importer and export.

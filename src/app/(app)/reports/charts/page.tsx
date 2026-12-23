@@ -27,7 +27,7 @@ import {
 } from '@/components/charts'
 import { EmptyState, ErrorNote, PageHeader } from '@/components/ui'
 
-export const metadata = { title: 'Charts · FLO CRM' }
+export const metadata = { title: 'Charts' }
 
 export const dynamic = 'force-dynamic'
 

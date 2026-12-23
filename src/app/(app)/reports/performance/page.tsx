@@ -16,7 +16,7 @@ import {
 import { MoneyTotals } from '@/components/money'
 import { EmptyState, ErrorNote, PageHeader } from '@/components/ui'
 
-export const metadata = { title: 'Sales performance · FLO CRM' }
+export const metadata = { title: 'Sales performance' }
 
 // Computed from the deal records on every request, like every other report
 // here. A cached scoreboard is a scoreboard somebody will argue with.

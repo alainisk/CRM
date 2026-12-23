@@ -30,7 +30,7 @@ import { closeForm, deleteForm, publishForm, saveQuestions, updateForm } from '.
 import { QuestionEditor } from './question-editor'
 import { SharePanel } from './share-panel'
 
-export const metadata = { title: 'Form · FLO CRM' }
+export const metadata = { title: 'Form' }
 
 export default async function FormPage({
   params,

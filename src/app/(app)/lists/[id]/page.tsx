@@ -15,7 +15,7 @@ import { DateTime } from '@/components/date-time'
 
 import { deleteList, removeFromList } from '../actions'
 
-export const metadata = { title: 'List · FLO CRM' }
+export const metadata = { title: 'List' }
 
 export default async function ListDetailPage({
   params,

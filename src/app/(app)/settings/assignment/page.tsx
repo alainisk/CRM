@@ -5,7 +5,7 @@ import { PageHeader, Section } from '@/components/ui'
 import { createAssignmentRule } from '../actions'
 import { AssignmentRuleRows } from './rule-rows'
 
-export const metadata = { title: 'Assignment rules · FLO CRM' }
+export const metadata = { title: 'Assignment rules' }
 
 export default async function AssignmentSettingsPage() {
   const context = await requireAdmin()

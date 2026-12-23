@@ -5,7 +5,7 @@ import { formatCurrency, formatNumber } from '@/lib/format'
 import type { PipelineRow, PipelineValueReportRow, UserRow } from '@/lib/database.types'
 import { EmptyState, PageHeader } from '@/components/ui'
 
-export const metadata = { title: 'Pipeline value · FLO CRM' }
+export const metadata = { title: 'Pipeline value' }
 
 // The report is computed from the deals table on every request (PRD 6.8: the
 // number must always match a manual sum, so nothing here is cached).

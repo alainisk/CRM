@@ -10,7 +10,7 @@ import { assignPermissionSet, deleteUser, updateUser } from '../actions'
 import { DeleteUserButton } from './delete-user-button'
 import { InviteUserForm } from './invite-form'
 
-export const metadata = { title: 'Users · FLO CRM' }
+export const metadata = { title: 'Users' }
 
 /**
  * `invited` is not an option an administrator can pick — it is where everyone

@@ -1,8 +1,9 @@
+import { DistrictBrand } from '@/components/district-brand'
 import { isSupabaseConfigured } from '@/lib/env'
 
 import { LoginForm } from './login-form'
 
-export const metadata = { title: 'Sign in · FLO CRM' }
+export const metadata = { title: 'Sign in' }
 
 /**
  * Raw slugs used to reach the page and be shown to the person as-is.
@@ -26,10 +27,7 @@ export default async function LoginPage({
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-lg font-bold text-white shadow-sm">
-            F
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">FLO CRM</h1>
+          <h1><DistrictBrand /></h1>
           <p className="mt-1.5 text-sm text-slate-500">Sign in to your organization</p>
         </div>
 

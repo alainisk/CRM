@@ -4,7 +4,7 @@ import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from '@/lib/env'
 
 import { UnsubscribeForm } from './unsubscribe-form'
 
-export const metadata = { title: 'Unsubscribe · FLO CRM' }
+export const metadata = { title: 'Unsubscribe' }
 
 /**
  * The page at the end of an unsubscribe link.

@@ -7,7 +7,7 @@ import { DateTime } from '@/components/date-time'
 
 import { createList } from './actions'
 
-export const metadata = { title: 'Lists · FLO CRM' }
+export const metadata = { title: 'Lists' }
 
 export default async function ListsPage({
   searchParams,

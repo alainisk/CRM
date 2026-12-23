@@ -57,7 +57,7 @@ import { deleteSavedFilter, saveFilter } from '../contacts/actions'
  */
 export const dynamic = 'force-dynamic'
 
-export const metadata = { title: 'Companies · FLO CRM' }
+export const metadata = { title: 'Companies' }
 
 /** Filter conditions travel in the URL as a JSON `f` param (see filterToSearchParams). */
 const UNASSIGNED_VIEW = `/companies?f=${encodeURIComponent(

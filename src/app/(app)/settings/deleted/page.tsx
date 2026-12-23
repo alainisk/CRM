@@ -33,7 +33,7 @@ import {
 } from '../actions'
 import { PurgeButton } from './purge-button'
 
-export const metadata = { title: 'Deleted records · FLO CRM' }
+export const metadata = { title: 'Deleted records' }
 
 /**
  * The recycle bin.

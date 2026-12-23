@@ -54,7 +54,7 @@ import { CurrencyIcon, LayersIcon, ProductsIcon, TrendingUpIcon } from '@/compon
  */
 export const dynamic = 'force-dynamic'
 
-export const metadata = { title: 'Products · FLO CRM' }
+export const metadata = { title: 'Products' }
 
 export default async function ProductsPage({
   searchParams,

@@ -5,7 +5,7 @@ import type { UserRow } from '@/lib/database.types'
 
 import { ProfileForm } from './profile-form'
 
-export const metadata = { title: 'My profile · FLO CRM' }
+export const metadata = { title: 'My profile' }
 export const dynamic = 'force-dynamic'
 
 /**

@@ -11,7 +11,7 @@ import { AlertIcon, MailIcon, PlusIcon } from '@/components/icons'
 
 import { disconnectMailbox, setMailboxBackfill } from './actions'
 
-export const metadata = { title: 'Mailboxes · FLO CRM' }
+export const metadata = { title: 'Mailboxes' }
 
 /**
  * Never `select('*')` here. The refresh token column carries no grant for
