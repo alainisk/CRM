@@ -1,13 +1,13 @@
-import { appName, suiteName } from '@/components/district-brand'
+import { appName } from '@/components/district-brand'
 import type { Metadata } from 'next'
 
 import './globals.css'
 
-const product = `${appName} · ${suiteName}`
+const product = `District | ${appName}`
 
 export const metadata: Metadata = {
   applicationName: appName,
-  title: { default: product, template: `%s · ${product}` },
+  title: { default: product, template: product },
   description: 'Customer relationship management in the DISTRICT suite',
 }
 
