@@ -1,6 +1,6 @@
 # Marketing forms
 
-A form is the only way somebody who is not in the CRM gets into it.
+A form is the only way somebody who is not in COMMS gets into it.
 
 Everything else that creates a contact — typing one in, importing a CSV,
 matching one out of a mailbox — moves a person who is already known into the

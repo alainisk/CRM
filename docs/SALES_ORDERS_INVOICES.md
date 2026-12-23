@@ -1,10 +1,10 @@
 # Sales orders and invoices
 
-This is the CRM's version of the two documents the Inventory app
+This is COMMS's version of the two documents the Inventory app
 (`afmtrading/afm-inventory`) already runs the business on: the **sales order**
 and the **invoice**. It was written by reading that app's schema and services
 rather than from a description of them, so the money maths, the numbering and
-the status machine are the same ones — reconciled against what this CRM
+the status machine are the same ones — reconciled against what COMMS
 already has.
 
 ---
@@ -36,17 +36,17 @@ thing they share.
 
 ---
 
-## How it maps onto what the CRM already has
+## How it maps onto what COMMS already has
 
-| Inventory app | CRM | Notes |
+| Inventory app | COMMS | Notes |
 | --- | --- | --- |
-| `Organization` | `organizations` | Same idea; the CRM enforces it with RLS rather than a `where orgId` in every query. |
-| `Customer` | `companies` + `contacts` | The CRM already separates the business from the person, so an order carries both: `company_id` is who is billed, `contact_id` is who to call. No new customer table. |
+| `Organization` | `organizations` | Same idea; COMMS enforces it with RLS rather than a `where orgId` in every query. |
+| `Customer` | `companies` + `contacts` | COMMS already separates the business from the person, so an order carries both: `company_id` is who is billed, `contact_id` is who to call. No new customer table. |
 | `CustomerContact` / `CustomerAddress` | `contacts` | Already there, with a primary-contact concept. |
 | `Item` | `products` | `sku`, `unit`, `unit_price`, `unit_cost`, `currency` all exist. |
-| `Salesperson` (a managed list, separate from users) | `users` | The CRM has real users with roles and an owner concept on every record. A second parallel list of names would be a step backwards, so the order's `owner_id` is a user. |
+| `Salesperson` (a managed list, separate from users) | `users` | COMMS has real users with roles and an owner concept on every record. A second parallel list of names would be a step backwards, so the order's `owner_id` is a user. |
 | `Location` | `stock_locations` | Already exists, with bins. |
-| `PaymentMethod` (managed list) | `field_options` | The CRM already has an org-managed option list keyed by field; payment method becomes one more key rather than a new table. |
+| `PaymentMethod` (managed list) | `field_options` | COMMS already has an org-managed option list keyed by field; payment method becomes one more key rather than a new table. |
 | `Order` | `sales_orders` | |
 | `OrderLine` | `sales_order_lines` | Modelled on `deal_products`, which is already a line-item table with generated totals. |
 | `OrderPayment` | `sales_order_payments` | Append-only deposit ledger. |
@@ -56,7 +56,7 @@ thing they share.
 
 ### What changes to fit
 
-**Currency is per document.** The Inventory app is USD throughout. This CRM is
+**Currency is per document.** The Inventory app is USD throughout. COMMS is
 not — products carry a currency, deals carry a currency, and every total in
 reporting is computed per currency and never summed across them. A sales order
 and an invoice each carry a currency, and their lines inherit it. Adding two
@@ -65,13 +65,13 @@ anywhere, and documents are not going to be the exception.
 
 **Unit of measure.** The Inventory app has `UNIT` / `CASE` / `PALLET` with
 conversion factors on the item, because it has to pick stock off a shelf. This
-CRM sells by the product's own unit — `products.unit` is already free text
+COMMS sells by the product's own unit — `products.unit` is already free text
 ("kg", "MT", "container", "licence") — so a line's quantity is in that unit and
 there is no conversion. Quantities are `numeric(14,3)` rather than integers for
 the same reason: 2.5 MT is a real order line here.
 
 **Ownership and visibility.** The Inventory app shows every order to everybody
-with the capability. This CRM has `can_see_owned()` — a sales rep sees their own
+with the capability. COMMS has `can_see_owned()` — a sales rep sees their own
 records, a manager sees the organization's. Sales orders and invoices follow
 the same rule as deals, so the ledger and the order list agree about who can
 see what.
@@ -82,17 +82,17 @@ an invoice does not — see below.
 ### What is deliberately left out
 
 - **Pick lists, shipments, backorders, stock allocation.** Warehouse-floor
-  work. The Inventory app is where a pallet gets found and moved; the CRM is
+  work. The Inventory app is where a pallet gets found and moved; COMMS is
   where the sale gets recorded. Duplicating allocation would put two systems in
   charge of the same stock, and the wrong one would win.
-- **Stock reservation.** `stock_levels.reserved` exists in this CRM and it is
+- **Stock reservation.** `stock_levels.reserved` exists in COMMS and it is
   tempting to have a signed order fill it. It is left for a second pass on
   purpose: it is the only part of this feature that writes to a number another
   part of the app already owns, and it should land on its own where it can be
   reviewed as a stock change rather than buried in a documents feature.
 - **Sales channels** (Shopify, Amazon, eBay, Clover). Nothing here imports
   orders from a marketplace.
-- **Order types** (`WHOLESALE` / `SHOWROOM`) as a pricing driver. The CRM has
+- **Order types** (`WHOLESALE` / `SHOWROOM`) as a pricing driver. COMMS has
   no showroom.
 
 ---
@@ -155,7 +155,7 @@ or a reversal (negative); nothing is ever edited or deleted. A reversal that
 would take the net below zero is refused.
 
 `invoices.amount_paid` and the invoice's status are maintained by a database
-trigger over that ledger and by nothing else — the same "one door" the CRM
+trigger over that ledger and by nothing else — the same "one door" COMMS
 already uses for stock levels. There is no code path that can set an invoice to
 paid without a payment behind it.
 

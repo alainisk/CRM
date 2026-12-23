@@ -1,4 +1,4 @@
-# Permissions in FLO CRM
+# Permissions in COMMS
 
 How the system decides what a person can do, and how to change it.
 

@@ -170,7 +170,7 @@ export default async function EmailSettingsPage({
                     required
                     maxLength={200}
                     className="input"
-                    defaultValue="Test from the CRM"
+                    defaultValue="Test from COMMS"
                   />
                 </div>
               </div>
@@ -186,7 +186,7 @@ export default async function EmailSettingsPage({
                   required
                   className="input font-normal"
                   defaultValue={
-                    'Hello {{first_name}},\n\nThis is a test from the CRM. If you are reading it, the sending domain, the API key and the unsubscribe footer all work.\n\n- **Bold** and *italic*\n- [Links](https://crm.flo-ventures.com)\n- Bullets and 1. numbered lists\n\nThanks.'
+                    'Hello {{first_name}},\n\nThis is a test from COMMS. If you are reading it, the sending domain, the API key and the unsubscribe footer all work.\n\n- **Bold** and *italic*\n- [Links](https://crm.flo-ventures.com)\n- Bullets and 1. numbered lists\n\nThanks.'
                   }
                 />
                 <p className="mt-1 text-xs text-slate-500">

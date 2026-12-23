@@ -6,6 +6,7 @@ import './globals.css'
 const product = `${appName} · ${suiteName}`
 
 export const metadata: Metadata = {
+  applicationName: appName,
   title: { default: product, template: `%s · ${product}` },
   description: 'Customer relationship management in the DISTRICT suite',
 }

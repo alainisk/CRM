@@ -2,7 +2,7 @@
 
 > **Status:** built and tested, off until configured. Logging only — emails
 > written in Gmail and meetings held in Google Calendar appear on the contact's
-> timeline in the CRM. Nothing is ever sent, created or cancelled from the CRM.
+> timeline in COMMS. Nothing is ever sent, created or cancelled from COMMS.
 
 The acceptance criterion is:
 
@@ -26,7 +26,7 @@ Two halves, kept apart on purpose. `src/lib/gmail.ts` knows about Gmail and
 produces the provider-neutral `IncomingMessage` shape. `src/lib/ingest.ts`
 decides which contact a message belongs to and what the timeline entry says,
 and knows nothing about Google. Adding Outlook later means writing a second
-file, not touching the CRM.
+file, not touching COMMS.
 
 Both the built-in poller and any external connector go through the same
 `ingestMessages()`, so the matching and idempotency rules exist once.
@@ -39,8 +39,8 @@ error message means. What follows is the shape of it and the reasoning.
 
 ### 1. Google Cloud
 
-**One project for the whole CRM** — `FLO CRM` / `flo-crm-505116`, owned by
-`info@flo-ventures.com`. The accounts inside the CRM are not separate projects;
+**One project for all of COMMS** — `FLO CRM` / `flo-crm-505116`, owned by
+`info@flo-ventures.com`. The accounts inside COMMS are not separate projects;
 each person connects their own mailbox as a test user of this one app, and
 `organization_id` plus RLS keeps one account's mail away from another's. The
 project is deliberately not inside any single account's Google account, since
@@ -62,7 +62,7 @@ of them accepts a personal `@gmail.com` address:
 | External, **Testing** | **yes** | **yes** | every 7 days |
 | External, Production | yes | yes | never, but needs Google's verification review plus an annual third-party security assessment |
 
-Testing is chosen because the CRM's users are not all in a domain we control.
+Testing is chosen because COMMS's users are not all in a domain we control.
 The price is that Google expires every refresh token after seven days, so each
 person clicks **Reconnect** on the Mailboxes page about once a week. The cap is
 100 test users.
@@ -125,7 +125,7 @@ admins) and clicks Connect Gmail. They connect their own mailbox and nobody
 else's — the callback reads the user from the session, never from the request.
 
 Their address must be on the test-user list first, or Google refuses the sign-in
-before the CRM is involved. Google will also warn that the app is unverified;
+before COMMS is involved. Google will also warn that the app is unverified;
 **Advanced → Go to FLO CRM** continues past it. Both are worth saying in
 advance, because each one looks like the app is broken.
 
@@ -135,7 +135,7 @@ from where it stopped.
 
 ## What is stored, and what is not
 
-- **Only messages and meetings involving a contact already in the CRM.**
+- **Only messages and meetings involving a contact already in COMMS.**
   Everything else is discarded on arrival and never written. Personal mail and
   private appointments do not enter the database.
 - **Never a deleted contact.** A record in the recycle bin does not quietly
@@ -220,7 +220,7 @@ it away from the application:
 
 Meetings ride the same connection, the same access token and the same run as
 email — one cron, one token refresh, one path through `ingestMessages()`. What
-is stored is a meeting involving a contact already in the CRM; everything else
+is stored is a meeting involving a contact already in COMMS; everything else
 is discarded on arrival, so private appointments never reach the database.
 
 Three kinds of event are dropped before they are even matched, because they are
@@ -281,7 +281,7 @@ them exists.
 
 ## Not built
 
-**Sending from the CRM.** Composing an email inside the CRM and having it appear
+**Sending from COMMS.** Composing an email inside COMMS and having it appear
 in the rep's Gmail Sent folder needs the `gmail.send` scope, threading headers
 (`threadId`, `In-Reply-To`, `References`) and a composer. It was deliberately
 left out: logging is what earns its keep on day one, and adding compose later is

@@ -1,11 +1,11 @@
-# FLO CRM
+# COMMS · DISTRICT
 
-One CRM application, one codebase, one deployment, run by every company in the
+One COMMS application, one codebase, one deployment, run by every company in the
 FLO Ventures portfolio. Each organization's data is completely walled off from
 every other organization's; a feature built once is live for all of them.
 
 Built on Next.js (App Router) + Supabase (Postgres, Auth, RLS), deployed on
-Vercel. Implements **Phase 1 (MVP)** of the CRM PRD.
+Railway. Implements **Phase 1 (MVP)** of the COMMS PRD.
 
 ---
 
@@ -204,8 +204,8 @@ docs/GMAIL_SETUP.md     click-by-click Google Cloud + deployment runbook
 
 **Built and tested; off until configured.** Emails written in Gmail and meetings
 held in Google Calendar appear on the contact's timeline by themselves, provided
-the contact is already in the CRM — everything else is discarded on arrival.
-Logging only: nothing is ever sent, created or cancelled from the CRM.
+the contact is already in COMMS — everything else is discarded on arrival.
+Logging only: nothing is ever sent, created or cancelled from COMMS.
 
 It stays invisible until an administrator has created a Google Cloud project
 and set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `MAILBOX_TOKEN_KEY`;
@@ -215,7 +215,7 @@ through the setup; **[docs/SYNC.md](docs/SYNC.md)** explains the design.
 
 ## Known gap
 
-**Sending from the CRM.** Composing an email in the CRM and having it appear in
+**Sending from COMMS.** Composing an email in COMMS and having it appear in
 the rep's Gmail Sent folder needs the `gmail.send` scope, threading headers and
 a composer. Deliberately left out — logging is what earns its keep, and compose
 is additive if it is ever wanted. Everything else in Phase 1 is implemented.

@@ -10,7 +10,7 @@ import { MailIcon, AlertIcon } from '@/components/icons'
  * they should.
  *
  * The Mailboxes page lives in the account menu for everyone but the sidebar
- * only for administrators, so a rep signs in, sees a CRM, and never discovers
+ * only for administrators, so a rep signs in, sees COMMS, and never discovers
  * that their email could be logging itself. This is the one place they are
  * certain to look.
  *
@@ -30,7 +30,7 @@ const COPY: Record<
 > = {
   connect: {
     title: 'Log your email automatically',
-    body: 'Connect Gmail and messages with people already in the CRM appear on their timeline by themselves. Read-only — nothing is ever sent from here.',
+    body: 'Connect Gmail and messages with people already in COMMS appear on their timeline by themselves. Read-only — nothing is ever sent from here.',
     action: 'Connect Gmail',
     href: '/settings/mailboxes',
     tone: 'border-brand-200 bg-brand-50 text-brand-800',

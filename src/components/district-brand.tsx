@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-export const appName = 'CRM'
+export const appName = 'COMMS'
 export const suiteName = 'DISTRICT'
 
 export function DistrictBrand({ app = appName, sidebar = false }) {

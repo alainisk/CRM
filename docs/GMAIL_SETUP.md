@@ -12,7 +12,7 @@ remaining deployment work.
 ## One project, every account
 
 FLO Ventures owns **one** Google Cloud project and **one** OAuth app for the
-whole CRM. The accounts inside the CRM — AFM Global Trading, FLO Ventures Inc.,
+whole COMMS app. The accounts inside COMMS — AFM Global Trading, FLO Ventures Inc.,
 and whatever comes next — are *not* separate projects. Each person connects
 their own mailbox as a test user of this single app, and
 `mailbox_connections.organization_id` plus row-level security keeps one
@@ -103,7 +103,7 @@ The trade for staying in Testing:
 Testing is the only configuration that accepts both personal Gmail addresses
 and domains FLO does not own, which is what a portfolio CRM needs. The
 seven-day expiry is the whole cost, and it costs each person one click a week.
-The CRM is built for it: the mailbox shows *Needs reconnecting* with a button,
+COMMS is built for it: the mailbox shows *Needs reconnecting* with a button,
 and reconnecting resumes from where it stopped rather than re-reading the
 backfill window.
 
@@ -116,10 +116,10 @@ anything:
   which is expected and is not a problem in Testing.
 - `https://www.googleapis.com/auth/calendar.readonly` — meetings on the
   timeline. Also restricted, same story.
-- `https://www.googleapis.com/auth/userinfo.email` — how the CRM learns which
+- `https://www.googleapis.com/auth/userinfo.email` — how COMMS learns which
   mailbox was just connected, so it can label the connection.
 
-Nothing wider. `gmail.modify`, or `https://mail.google.com/`, would let the CRM
+Nothing wider. `gmail.modify`, or `https://mail.google.com/`, would let COMMS
 delete somebody's mail, and no code path here would ever use it.
 
 **If the calendar scope was added after people had already connected**, their
@@ -144,7 +144,7 @@ domain, a client's domain, it makes no difference here.
 and no way past it. This is the most common setup failure by a wide margin, and
 it looks exactly like a broken app rather than a missing list entry.
 
-The cap is **100, shared across every account in the CRM** — not 100 each. When
+The cap is **100, shared across every account in COMMS** — not 100 each. When
 you approach it, that is the signal to weigh publishing the app (verification
 plus the annual assessment) or moving to per-account projects. Don't build
 either yet; `mailbox_connections` is already keyed by organization, so
@@ -292,7 +292,7 @@ environment variables are missing from the running deployment.
 
 ## Step 10 — Connect the first mailbox
 
-As a CRM user whose address is on the test-user list:
+As a COMMS user whose address is on the test-user list:
 
 1. **Settings → Mailboxes** → **Connect Gmail**.
 2. Choose the Google account. This is the mailbox that gets logged, so someone
@@ -322,7 +322,7 @@ Nothing there? Work through it in this order:
 
 1. Is the mailbox showing a **Last synced** time on the Mailboxes page? If not,
    the scheduler is not running — step 9.
-2. Does that contact's email address in the CRM match the address on the
+2. Does that contact's email address in COMMS match the address on the
    message? Matching is by address; a contact stored with a different one will
    never match.
 3. Was the message more than 30 days old? Widen the window with the backfill
@@ -339,9 +339,9 @@ Nothing there? Work through it in this order:
 | *Access blocked: FLO CRM has not completed the Google verification process* | The address is not a test user | Add it in step 4. Also check they are connecting the account you listed |
 | `redirect_uri_mismatch` | The URI the app sent is not registered | Compare `NEXT_PUBLIC_SITE_URL` + `/api/gmail/callback` against the console entry, character for character |
 | *Google hasn't verified this app* | Normal in Testing | Advanced → Go to FLO CRM |
-| CRM says **Gmail sync is not configured** | Env vars missing from the running deployment | Step 7, then redeploy |
-| CRM says **Google did not return a refresh token** | Google only issues one on a first grant, and this account has granted before | Remove *FLO CRM* at <https://myaccount.google.com/permissions>, then connect again |
-| CRM says *That link expired or did not come from here* | The state cookie expired (10 minutes) or the flow was resumed in a different browser | Start again from the Mailboxes page |
+| COMMS says **Gmail sync is not configured** | Env vars missing from the running deployment | Step 7, then redeploy |
+| COMMS says **Google did not return a refresh token** | Google only issues one on a first grant, and this account has granted before | Remove *FLO CRM* at <https://myaccount.google.com/permissions>, then connect again |
+| COMMS says *That link expired or did not come from here* | The state cookie expired (10 minutes) or the flow was resumed in a different browser | Start again from the Mailboxes page |
 | Sync returns 403, *Gmail API has not been used in project…* | Step 2 was skipped, or was done in a different project | Enable the Gmail API in `flo-crm-505116` |
 | Mailbox reads **Needs reconnecting** | Usually the seven-day expiry; also a revoked grant or a password change | Click Reconnect. Weekly is expected |
 | Poller returns 401 | Bearer token mismatch | The scheduler's secret must equal `SYNC_INGEST_SECRET` or `CRON_SECRET` |
@@ -349,7 +349,7 @@ Nothing there? Work through it in this order:
 ## Adding someone later
 
 1. Add their address to **Test users** in the Google console (step 4).
-2. They sign in to the CRM and connect their own mailbox (step 10).
+2. They sign in to COMMS and connect their own mailbox (step 10).
 
 That is the whole of it — no new project, no new client, no config change, no
 redeploy, whichever account they belong to.

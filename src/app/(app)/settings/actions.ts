@@ -434,7 +434,7 @@ export type InviteState = { ok?: string; error?: string }
  * Provisions a person into *this* organization only.
  *
  * The service-role client is used to create the Supabase Auth user, which
- * bypasses RLS — so the caller's admin role is checked first, and the CRM user
+ * bypasses RLS — so the caller's admin role is checked first, and the COMMS user
  * row is written with the caller's own organization_id, never one supplied by
  * the request.
  */
@@ -461,7 +461,7 @@ export async function inviteUser(_prev: InviteState, formData: FormData): Promis
   }
 
   // Sending the actual auth invitation needs the service role. If it is not
-  // configured, the CRM record still exists and the person can sign in with a
+  // configured, the COMMS record still exists and the person can sign in with a
   // magic link, so this is a warning rather than a failure.
   try {
     const admin = createSupabaseAdminClient()
@@ -580,7 +580,7 @@ export async function updateUser(formData: FormData) {
  * should stop being read. An assignment rule pointing at them goes too.
  *
  * Their sign-in account at the authentication layer is left alone. It may be
- * shared with another organization, and losing the CRM record is already enough
+ * shared with another organization, and losing the COMMS record is already enough
  * to end their access here.
  *
  * Pausing is the reversible option and is usually what somebody wants; this one
@@ -1683,7 +1683,7 @@ function purgeRefusal(error: { message: string; details?: string | null }, label
   }
 
   if (referenced) {
-    return `${label} cannot be deleted for good — something else in the CRM still refers to it.`
+    return `${label} cannot be deleted for good — something else in COMMS still refers to it.`
   }
 
   return `${label} could not be deleted: ${error.message}`

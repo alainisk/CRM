@@ -31,7 +31,7 @@ export default async function FormsPage({
     <>
       <PageHeader
         title="Forms"
-        description="The way somebody who is not in the CRM gets into it — and, for an express-consent form, the only place the consent to email them is actually created."
+        description="Forms add new contacts to COMMS. Express-consent forms also record permission to email them."
       />
 
       {error && <ErrorNote>{error}</ErrorNote>}

@@ -235,7 +235,7 @@ export default async function MailboxesPage({
           {mine.length === 0 ? (
             <EmptyState
               title="No mailbox connected"
-              description="Connect the Gmail account you email clients from. Only messages involving a contact already in the CRM are stored — everything else is discarded, not saved."
+              description="Connect the Gmail account you email clients from. Only messages involving a contact already in COMMS are stored — everything else is discarded, not saved."
               action={
                 configured && context.canWrite ? (
                   <Link href="/api/gmail/connect" className="btn-primary">
@@ -262,7 +262,7 @@ export default async function MailboxesPage({
         <Section title="What gets stored">
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-600">
             <li>
-              Only emails and meetings involving someone already in the CRM. Anything matching no
+              Only emails and meetings involving someone already in COMMS. Anything matching no
               contact is discarded on arrival — personal mail and private appointments never reach
               the database.
             </li>
